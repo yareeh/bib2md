@@ -1,9 +1,6 @@
 # Binaries for programs and tests
 /target/
 
-# Cargo package manager lock file (if you don't want to commit it)
-/Cargo.lock
-
 # Build script output
 **/*.rs.bk
 
@@ -26,3 +23,12 @@
 *.tmp
 *.bak
 *~
+
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.p12
+*.key
+secrets/
+credentials.json

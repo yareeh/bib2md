@@ -1,10 +1,17 @@
+# cargo-deny configuration (v2 schema, cargo-deny >= 0.16).
+# In v2, vulnerability advisories always fail the check.
 [advisories]
-vulnerability = "deny"
-unmaintained = "warn"
+version = 2
+unmaintained = "all"
 yanked = "deny"
-notice = "warn"
+ignore = [
+    # paste is unmaintained (no CVE). It is a compile-time proc-macro pulled in
+    # by biblatex 0.9. Remove this entry once biblatex is upgraded.
+    { id = "RUSTSEC-2024-0436", reason = "unmaintained proc-macro via biblatex 0.9; no vulnerability" },
+]
 
 [licenses]
+version = 2
 allow = [
     "MIT",
     "Apache-2.0",
@@ -13,9 +20,11 @@ allow = [
     "BSD-3-Clause",
     "ISC",
     "Unicode-DFS-2016",
+    "Unicode-3.0",
 ]
-unlicensed = "deny"
-copyleft = "warn"
+# bib2md itself has no license field; skip license checks for unpublished
+# (publish = false) workspace crates.
+private = { ignore = true }
 
 [bans]
 multiple-versions = "warn"
